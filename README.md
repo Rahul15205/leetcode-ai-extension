@@ -23,6 +23,29 @@
 - **Persistent Assistant**: Stays visible across all LeetCode problem tabs
 - **Draggable Panel**: Move the assistant anywhere on your screen
 
+## Screenshots
+
+| Assistant panel on a problem | Progressive hints | Code review | Popup (API key + progress) |
+|---|---|---|---|
+| ![Panel](docs/screenshots/panel.png) | ![Hints](docs/screenshots/hints.png) | ![Review](docs/screenshots/review.png) | ![Popup](docs/screenshots/popup.png) |
+
+## How it works
+
+```
+LeetCode page ──(content.js reads title, description, editor code)──▶ panel UI
+      │
+      └─ chrome.runtime.sendMessage ─▶ background.js (service worker)
+                                         ├─ builds prompt from a per-feature template
+                                         ├─ adds last 6 chat messages as memory
+                                         └─ calls Groq API (70B for heavy tasks, 8B for fast ones)
+```
+
+## Why it was hard
+
+1. **Reading the LeetCode page reliably:** LeetCode is a React app whose class names change often, and its Monaco editor only renders the lines you can see. I had to try several fallback selectors for the title, description and code, and re-detect the problem when you move between problems without a page reload.
+2. **Prompt design for many features:** every button needs a different, consistent output format (exactly 4 bullets, before/after diffs, 5 test cases), and I had to choose between the fast 8B model and the stronger 70B model per task to balance speed, quality and free-tier limits.
+3. **Hints without giving the answer away:** the model naturally wants to solve the problem. I built a graded hint ladder (level 1 = general idea, level 3 = key step, no code ever), added "mentor, not solver" rules to the chat system prompt, and limited chat history to the last 6 messages, cleared per problem, so it stays focused.
+
 ## Installation
 
 ### Option 1: Load as Unpacked Extension (Developer Mode)
@@ -35,7 +58,7 @@
 
 ### Option 2: Install from Source
 
-1. Clone this repository: `git clone https://github.com/yourusername/leetcode-ai-extension.git`
+1. Clone this repository: `git clone https://github.com/Rahul15205/leetcode-ai-extension.git`
 2. Follow the same steps as Option 1
 
 ## Setup
