@@ -23,11 +23,6 @@
 - **Persistent Assistant**: Stays visible across all LeetCode problem tabs
 - **Draggable Panel**: Move the assistant anywhere on your screen
 
-## Screenshots
-
-| Assistant panel on a problem | Progressive hints | Code review | Popup (API key + progress) |
-|---|---|---|---|
-| ![Panel](docs/screenshots/panel.png) | ![Hints](docs/screenshots/hints.png) | ![Review](docs/screenshots/review.png) | ![Popup](docs/screenshots/popup.png) |
 
 ## How it works
 
